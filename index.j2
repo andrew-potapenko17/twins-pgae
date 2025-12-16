@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Trial Assigment #1</title>
+
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link href="bundle.css" rel="stylesheet"> <!-- Your bundle css -->
+        <link href="extra.css" rel="stylesheet">
+    </head>
+    <body>
+        <div class="container my-4 d-flex flex-column gap-5">
+            <div class="upper">
+                <div class="title mb-4">
+                    <h1 class="fw-bold">{{ twinstitle }}</h1>
+                </div>
+                <div class="description">
+                    <p class="text-muted">How does this work: A Book Twin is someone who loves the books you love, and dislikes the books you dislike.</p>
+                    <div class="statistics d-flex flex-wrap gap-3 mb-5 ">
+                        <div class="books-analyzed card p-3 border-0 shadow-sm rounded-4 d-flex align-items-center">
+                          <div class="d-flex align-items-center gap-3">
+                            <a href="/"><img 
+                              src="static/books.png"
+                              alt="book"
+                              width="18"
+                              height="18"
+                              class="me-2"
+                            /></a>
+
+                            <div>
+                              <div class="fs-4 fw-semibold">{{ booksstats }}</div>
+                              <span class="text-muted small">books analyzed</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="next-update card p-3 border-0 shadow-sm rounded-4 d-flex align-items-center">
+                          <div class="d-flex align-items-center gap-3">
+                            <img 
+                              src="static/calendar.png"
+                              alt="calendar"
+                              width="18"
+                              height="18"
+                              class="me-2"
+                            />
+
+                            <div class="premium-upgrade">
+                              <div class="fs-4 fw-semibold" id="days-hours-minutes-left">Uknown</div> <!-- js calculations there -->
+                              <span class="text-muted small">next Book Twin update</span>
+                            </div>
+                            
+                          </div>
+                        </div>
+                        <div class="upgrade-card card p-3 border-0 shadow-sm rouned-4">
+                          <div class="link-color">Upgrade to Pro</div>
+                          <span class="text-muted small">for real-time updates and unlimited twins.</span>
+                        </div>
+                    </div>
+                    <p>We analyzed the <strong>{{ booksstats }} books</strong> in your log to find other readers who love what you love and dislike what you dislike. As we grow, your matches will improve, and your book recommendations will keep improving. We are on a quest to find you books you will love!</p>
+                    <div class="privacy-description">
+                        <img 
+                          src="static/lock.png"
+                          alt="lock"
+                          width="auto"
+                          height="15"
+                        />
+                        <div class="text-muted small">Privacy: Your reading data is fully anonymized.</div>
+                    </div>                    
+                </div>
+            </div>
+            <div class="center">
+                {% set twins_count = twins | length %}
+                <h2 class="fw-bold">Meet your {{ twins_count }} Book Twins</h2>
+                <p class="text-muted mb-4">These are your closest Book DNA matches (they love what you love, and dislike what you dislike).</p>
+                <div class="twins-list">
+                    {% for twin_name, twin in twins.items() %}
+                    {% if loop.index <= 3 %}
+                    <div class="single-twin card mb-3 p-3 border-0">
+                        <div class="info d-flex justify-content-between align-items-center">
+                            <div class="twin-title">
+                                <strong>{{ twin_name }}</strong>
+                            </div>
+                            <div class="match-progressbar mt-2">
+                                <small class="text-muted">DNA match {{ twin.match }} </small>
+                                <div class="progress">
+                                  <div class="progress-bar bg-success high"></div>
+                                </div>
+                            </div>
+                            <div class="matches-amount text-muted small"> <strong>{{ twin.matchescount }} matching books</strong> </div>
+                            <div class="statistics-info row g-3">
+                                {% if twin.favorite and twin.favorite > 0 %}
+                                <div class="col-auto d-flex align-items-center crown-statistic">
+                                <img 
+                                    src="static/favorite.png"
+                                    alt="crown"
+                                    width="20"
+                                    height="20"
+                                    class="me-1"
+                                />
+                                <p class="mb-0">{{ twin.favorite }}</p>
+                                </div>
+                                {% endif %}
+
+                                {% if twin.like and twin.like > 0 %}
+                                <div class="col-auto d-flex align-items-center like-statistic">
+                                <img 
+                                    src="static/like.png"
+                                    alt="heart"
+                                    width="20"
+                                    height="20"
+                                    class="me-1"
+                                />
+                                <p class="mb-0">{{ twin.like }}</p>
+                                </div>
+                                {% endif %}
+
+                                {% if twin.dislike and twin.dislike > 0 %}
+                                <div class="col-auto d-flex align-items-center dislike-statistic">
+                                <img 
+                                    src="static/dislike.png"
+                                    alt="grey heart"
+                                    width="20"
+                                    height="20"
+                                    class="me-1"
+                                />
+                                <p class="mb-0">{{ twin.dislike }}</p>
+                                </div>
+                                {% endif %}
+                            </div>
+                            <div class="matches-scroll">
+                              <div>See all Undefined matches </div>
+                              <button
+                                class="btn btn-link p-0"
+                                data-bs-toggle="collapse"
+                                data-bs-target="#twin"
+                              >
+                                <img
+                                  src="static/arrow-down.png"
+                                  alt="arrow down"
+                                  width="10"
+                                  height="auto"
+                                  class=""
+                                />
+                              </button>
+                          </div>
+                        </div>
+                        <div class="collapse mt-3" id="twin">
+                          <div class="d-flex gap-3 overflow-x-auto pb-2">
+                            {% for m in twin.matches.values() %}
+                              <div class="card book-card border-0">
+                                <img
+                                  src="static/books/1.png"
+                                  alt="book"
+                                  height="140"
+                                  width="auto"
+                                />
+                                <div class="card-body p2 text-center">
+                                  <small class="text-muted">{{ m.type | capitalize }} by both</small>
+                                </div>
+                              </div>
+                              {% endfor %}
+                          </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    {% endfor %}
+
+                    {% if twins_count > 3 %}
+                    <div class="show-more card p-3 border-1 rounded-5 align-items-center">
+                      <div class="text-muted">Show more</div>
+                    </div>
+                    {% endif %}
+                </div>
+                
+            </div>
+            <div class="lower">
+                <h2 class="fw-bold">What do your book Twins Love?</h2>
+                <div class="books-frame d-flex gap-3 overflow-x-auto pb-2">
+                {% for book_id, count in reccomendations.items() %}
+                  <div class="book-card p-3 pb-2 rounded-3">
+                    <img
+                      src="static/books/{{ book_id }}.png"
+                      alt="Killer of Men"
+                      height="200"
+                      width="auto"
+                      class="d-block mx-auto"
+                    >
+                
+                    <p class="text-center text-muted mt-1 mb-2">
+                      Crowned by {{ count }} Book Twins
+                    </p>
+                
+                    <div class="d-flex justify-content-center">
+                      <button class="btn btn-outline-dark add-tbr-btn">
+                        + Add TBR
+                      </button>
+                    </div>
+                  </div>
+                {% endfor %}
+                </div>
+                
+            </div>
+        </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const updateDateStr = "{{ updatedate }}"; // DD.MM.YYYY
+        const [d, m, y] = updateDateStr.split(".");
+        const targetDate = new Date(`${y}-${m}-${d}T00:00:00`);
+
+        const now = new Date();
+        const diff = targetDate - now;
+
+        if (diff > 0) {
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+
+        const monthName = targetDate.toLocaleString("en-US", { month: "long" });
+        const day = targetDate.getDate();
+        const suffix =
+            day % 10 === 1 && day !== 11 ? "st" :
+            day % 10 === 2 && day !== 12 ? "nd" :
+            day % 10 === 3 && day !== 13 ? "rd" : "th";
+
+        document.getElementById("days-hours-minutes-left").innerText =
+            `${monthName} ${day}${suffix} (${days} days ${hours} hours ${minutes} minutes)`;
+        } else {
+        document.getElementById("days-hours-minutes-left").innerText = "Updating soon";
+        }
+    </script>
+    </body>
+</html>

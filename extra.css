@@ -1,0 +1,42 @@
+.link-color {
+  color: #5477B2;
+}
+
+.books-analyzed,
+.next-update,
+.single-twin,
+.book-card {
+  background: #F6F7F9;
+}
+
+.privacy-description,
+.matches-scroll {
+  display: flex; 
+  align-items: center; 
+  gap: 5px;
+}
+
+.progress {
+  height: 6px;
+}
+
+.high {
+  width: 80%;
+}
+
+.medium {
+  width: 50%;
+}
+
+.low {
+  width: 30%;
+}
+
+.book-card {
+  min-width: 140px;
+}
+
+.book-card img {
+  height: 200px;
+  object-fit: cover;
+}

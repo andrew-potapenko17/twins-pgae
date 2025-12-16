@@ -1,0 +1,31 @@
+{
+  "title": "Trial Assigment #1",
+  "twinstitle": "My Book Twins",
+  "booksstats": 282,
+  "updatedate": "01.01.2026",
+  "twins": {
+    "⚔️ Book Twin #1": {
+      "match": "high",
+      "matchescount": 15,
+      "favorite": 0,
+      "like": 3,
+      "dislike": 1,
+      "matches": {
+        "1" : {
+          "bookid": "1",
+          "type": "crowned"
+        },
+        "2" : {
+          "bookid": "1",
+          "type": "liked"
+        }
+      }
+    }
+  },
+  "reccomendations": {
+    "1": 5,
+    "2": 3,
+    "3": 4,
+    "4" : 1
+  }
+}
